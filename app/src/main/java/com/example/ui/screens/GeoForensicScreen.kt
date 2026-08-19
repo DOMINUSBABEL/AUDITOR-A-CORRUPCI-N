@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.SafleRepository
 import com.example.model.ForensicCase
 import com.example.ui.components.InteractiveColombiaMap
+import com.example.ui.components.NativeColombiaGeoMap
 import com.example.ui.components.OpenStreetMapColombiaView
 import com.example.ui.theme.BlueAccent
 import com.example.ui.theme.BlueLight
@@ -254,8 +255,8 @@ fun GeoForensicScreen(
         }
 
         item {
-            // Map Mode Selector (OSM Real vs Vector GIS)
-            var mapEngineMode by remember { mutableStateOf("OSM") } // "OSM" or "VECTOR"
+            // Map Mode Selector (Native Vectorial vs OSM Web)
+            var mapEngineMode by remember { mutableStateOf("NATIVE") } // "NATIVE" or "OSM"
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -270,9 +271,9 @@ fun GeoForensicScreen(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     FilterChip(
-                        selected = mapEngineMode == "OSM",
-                        onClick = { mapEngineMode = "OSM" },
-                        label = { Text("OpenStreetMap Real", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        selected = mapEngineMode == "NATIVE",
+                        onClick = { mapEngineMode = "NATIVE" },
+                        label = { Text("🇨🇴 Mapa Nativo Vectorial", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = NavyDeep,
                             selectedContainerColor = GoldAccent,
@@ -283,14 +284,14 @@ fun GeoForensicScreen(
                     )
 
                     FilterChip(
-                        selected = mapEngineMode == "VECTOR",
-                        onClick = { mapEngineMode = "VECTOR" },
-                        label = { Text("Silueta Vectorial", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        selected = mapEngineMode == "OSM",
+                        onClick = { mapEngineMode = "OSM" },
+                        label = { Text("🌐 OpenStreetMap Web", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = NavyDeep,
                             selectedContainerColor = BlueAccent,
                             labelColor = TextMutedDark,
-                            selectedLabelColor = NavyDeep
+                            selectedLabelColor = Color.White
                         ),
                         modifier = Modifier.height(28.dp)
                     )
@@ -305,7 +306,18 @@ fun GeoForensicScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            if (mapEngineMode == "OSM") {
+            if (mapEngineMode == "NATIVE") {
+                NativeColombiaGeoMap(
+                    cases = filteredCases,
+                    selectedCase = selectedCase,
+                    selectedDepartment = selectedDepartment,
+                    litigationSelectedIds = litigationSelectedIds,
+                    onSelectCase = onSelectCase,
+                    onSelectDepartment = { dept -> onDepartmentChange(dept.ifBlank { null }) },
+                    onOpenCaseDetail = onOpenCaseDetail,
+                    onToggleLitigation = onToggleLitigation
+                )
+            } else {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -321,17 +333,6 @@ fun GeoForensicScreen(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
-            } else {
-                InteractiveColombiaMap(
-                    cases = filteredCases,
-                    selectedCase = selectedCase,
-                    selectedDepartment = selectedDepartment,
-                    litigationSelectedIds = litigationSelectedIds,
-                    onSelectCase = onSelectCase,
-                    onSelectDepartment = onDepartmentChange,
-                    onOpenCaseDetail = onOpenCaseDetail,
-                    onToggleLitigation = onToggleLitigation
-                )
             }
         }
 

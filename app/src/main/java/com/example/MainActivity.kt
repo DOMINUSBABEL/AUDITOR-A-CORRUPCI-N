@@ -28,6 +28,7 @@ import com.example.ui.screens.EconomicAnalysisScreen
 import com.example.ui.screens.EliteLitigationScreen
 import com.example.ui.screens.ExecutiveDashboardScreen
 import com.example.ui.screens.ForensicCasesScreen
+import com.example.ui.screens.ForensicSpreadsheetScreen
 import com.example.ui.screens.GeoForensicScreen
 import com.example.ui.screens.LegalAccountabilityScreen
 import com.example.ui.screens.LitigationWorkbenchScreen
@@ -76,6 +77,7 @@ fun SafleMainApp(viewModel: SafleViewModel) {
                 subtitle = when (uiState.currentTab) {
                     SafleTab.DASHBOARD -> "Tablero Ejecutivo • $164,8 Billones"
                     SafleTab.GEO_MAP -> "Mapa Forense • Georreferenciación Nacional"
+                    SafleTab.SPREADSHEET -> "Ofimática Forense • Hoja de Cálculo & Fórmulas en Vivo"
                     SafleTab.ECONOMIC_ANALYSIS -> "Análisis Económico • Desglose Macroeconómico & Costos"
                     SafleTab.LEGAL_ACCOUNTABILITY -> "Estrategia Jurídica & 6 Rutas de Accountability"
                     SafleTab.BEHAVIORS -> "Matriz de 9 Comportamientos Críticos"
@@ -130,6 +132,12 @@ fun SafleMainApp(viewModel: SafleViewModel) {
                         onSelectCase = { viewModel.setSelectedMapCase(it) },
                         onOpenCaseDetail = { viewModel.openCaseDetail(it) },
                         onToggleLitigation = { viewModel.toggleCaseSelectionForLitigation(it) }
+                    )
+                }
+
+                SafleTab.SPREADSHEET -> {
+                    ForensicSpreadsheetScreen(
+                        onSelectCase = { viewModel.openCaseDetail(it) }
                     )
                 }
 

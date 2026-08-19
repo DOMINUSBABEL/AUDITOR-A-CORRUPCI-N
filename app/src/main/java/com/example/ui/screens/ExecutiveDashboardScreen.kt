@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -49,7 +50,7 @@ import com.example.data.SafleRepository
 import com.example.data.local.SyncLogEntity
 import com.example.model.ForensicCase
 import com.example.ui.components.BehaviorDistributionCard
-import com.example.ui.components.InteractiveColombiaMap
+import com.example.ui.components.NativeColombiaGeoMap
 import com.example.ui.components.RoomSyncStatusIndicator
 import com.example.ui.components.SectorDistributionBarChart
 import com.example.ui.theme.BlueAccent
@@ -146,7 +147,7 @@ fun ExecutiveDashboardScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    InteractiveColombiaMap(
+                    NativeColombiaGeoMap(
                         cases = SafleRepository.allCases,
                         selectedCase = SafleRepository.top10Cases.firstOrNull(),
                         selectedDepartment = null,
@@ -161,27 +162,46 @@ fun ExecutiveDashboardScreen(
         }
 
         item {
-            // Analytical Modules Shortcuts (Economics & Accountability)
+            // Analytical Modules Shortcuts (Economics, Spreadsheet & Accountability)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onNavigateTab(SafleTab.SPREADSHEET) },
+                    colors = CardDefaults.cardColors(containerColor = NavyCard),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, GoldAccent.copy(alpha = 0.6f)),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Column(modifier = Modifier.padding(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.TableChart, contentDescription = null, tint = GoldAccent, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Ofimática", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = GoldAccent)
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text("Tabla tipo Excel, HHI y fórmulas", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 13.sp)
+                    }
+                }
+
                 Card(
                     modifier = Modifier
                         .weight(1f)
                         .clickable { onNavigateTab(SafleTab.ECONOMIC_ANALYSIS) },
                     colors = CardDefaults.cardColors(containerColor = NavyCard),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, GoldAccent.copy(alpha = 0.5f)),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, BlueLight.copy(alpha = 0.5f)),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
+                    Column(modifier = Modifier.padding(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.MonetizationOn, contentDescription = null, tint = GoldAccent, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Análisis Económico", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = GoldAccent)
+                            Icon(Icons.Default.MonetizationOn, contentDescription = null, tint = BlueLight, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Economía", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = BlueLight)
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text("Detrimento macro, HHI y equivalencias sociales", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 14.sp)
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text("Detrimento macro y equivalencias", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 13.sp)
                     }
                 }
 
@@ -193,14 +213,14 @@ fun ExecutiveDashboardScreen(
                     border = androidx.compose.foundation.BorderStroke(1.dp, BlueAccent.copy(alpha = 0.5f)),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
+                    Column(modifier = Modifier.padding(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Gavel, contentDescription = null, tint = BlueAccent, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(Icons.Default.Gavel, contentDescription = null, tint = BlueAccent, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
                             Text("Rutas Jurídicas", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = BlueAccent)
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text("6 Rutas de Accountability y semáforo penal/fiscal", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 14.sp)
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text("6 Rutas de Accountability", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 13.sp)
                     }
                 }
             }

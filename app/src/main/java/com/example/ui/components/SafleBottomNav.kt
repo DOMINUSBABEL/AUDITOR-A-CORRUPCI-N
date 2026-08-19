@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.FolderShared
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MonetizationOn
+import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
@@ -92,6 +93,14 @@ fun SafleBottomNav(
                 icon = Icons.Default.Explore,
                 isSelected = currentTab == SafleTab.GEO_MAP,
                 onClick = { onTabSelected(SafleTab.GEO_MAP) }
+            )
+
+            SafleTabItem(
+                title = "Ofimática",
+                badgeText = "Excel",
+                icon = Icons.Default.TableChart,
+                isSelected = currentTab == SafleTab.SPREADSHEET,
+                onClick = { onTabSelected(SafleTab.SPREADSHEET) }
             )
 
             SafleTabItem(
