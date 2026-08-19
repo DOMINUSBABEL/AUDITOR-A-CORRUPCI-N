@@ -1,0 +1,59 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Scales of Justice / Forensic Emblem in Safe Zone (around 66dp center) -->
+    <!-- Central Pillar -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M52,28 L56,28 L56,76 L52,76 Z" />
+    <!-- Pillar Finial & Base -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M54,22 A4,4 0 1,0 54,30 A4,4 0 1,0 54,22 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M42,76 L66,76 L68,80 L40,80 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M36,80 L72,80 L74,84 L34,84 Z" />
+    
+    <!-- Balance Beam -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M30,34 L78,34 L78,37 L30,37 Z" />
+    
+    <!-- Left Scale Strings and Pan -->
+    <path
+        android:strokeColor="#FDE68A"
+        android:strokeWidth="1.2"
+        android:fillColor="#00000000"
+        android:pathData="M34,37 L26,50 M34,37 L42,50" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M24,50 Q34,58 44,50 Z" />
+    
+    <!-- Right Scale Strings and Pan -->
+    <path
+        android:strokeColor="#FDE68A"
+        android:strokeWidth="1.2"
+        android:fillColor="#00000000"
+        android:pathData="M74,37 L66,50 M74,37 L82,50" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M64,50 Q74,58 84,50 Z" />
+
+    <!-- Small Forensic Magnifier Accent in Center -->
+    <path
+        android:strokeColor="#60A5FA"
+        android:strokeWidth="1.8"
+        android:fillColor="#00000000"
+        android:pathData="M54,44 A7,7 0 1,0 54,58 A7,7 0 1,0 54,44 Z" />
+    <path
+        android:strokeColor="#60A5FA"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M59,53 L66,60" />
+</vector>
