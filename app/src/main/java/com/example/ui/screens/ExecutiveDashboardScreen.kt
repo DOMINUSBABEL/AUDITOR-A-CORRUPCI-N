@@ -50,7 +50,7 @@ import com.example.data.SafleRepository
 import com.example.data.local.SyncLogEntity
 import com.example.model.ForensicCase
 import com.example.ui.components.BehaviorDistributionCard
-import com.example.ui.components.NativeColombiaGeoMap
+import com.example.ui.components.GoogleMapsColombiaView
 import com.example.ui.components.RoomSyncStatusIndicator
 import com.example.ui.components.SectorDistributionBarChart
 import com.example.ui.theme.BlueAccent
@@ -147,16 +147,18 @@ fun ExecutiveDashboardScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    NativeColombiaGeoMap(
-                        cases = SafleRepository.allCases,
-                        selectedCase = SafleRepository.top10Cases.firstOrNull(),
-                        selectedDepartment = null,
-                        litigationSelectedIds = emptySet(),
-                        onSelectCase = { onSelectCase(it) },
-                        onSelectDepartment = { onNavigateTab(SafleTab.GEO_MAP) },
-                        onOpenCaseDetail = { onSelectCase(it) },
-                        onToggleLitigation = { /* Handled in full view */ }
-                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(390.dp)
+                    ) {
+                        GoogleMapsColombiaView(
+                            cases = SafleRepository.allCases,
+                            selectedCase = SafleRepository.top10Cases.firstOrNull(),
+                            onSelectCase = { onSelectCase(it) },
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                 }
             }
         }

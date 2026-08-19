@@ -53,9 +53,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.SafleRepository
 import com.example.model.ForensicCase
+import com.example.ui.components.GoogleMapsColombiaView
 import com.example.ui.components.InteractiveColombiaMap
 import com.example.ui.components.NativeColombiaGeoMap
-import com.example.ui.components.OpenStreetMapColombiaView
 import com.example.ui.theme.BlueAccent
 import com.example.ui.theme.BlueLight
 import com.example.ui.theme.GoldAccent
@@ -255,8 +255,8 @@ fun GeoForensicScreen(
         }
 
         item {
-            // Map Mode Selector (Native Vectorial vs OSM Web)
-            var mapEngineMode by remember { mutableStateOf("NATIVE") } // "NATIVE" or "OSM"
+            // Map Mode Selector (OSM Real as Primary)
+            var mapEngineMode by remember { mutableStateOf("OSM") } // "OSM" or "NATIVE"
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -271,9 +271,9 @@ fun GeoForensicScreen(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     FilterChip(
-                        selected = mapEngineMode == "NATIVE",
-                        onClick = { mapEngineMode = "NATIVE" },
-                        label = { Text("🇨🇴 Mapa Nativo Vectorial", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        selected = mapEngineMode == "OSM",
+                        onClick = { mapEngineMode = "OSM" },
+                        label = { Text("🌐 OpenStreetMap Real", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = NavyDeep,
                             selectedContainerColor = GoldAccent,
@@ -284,9 +284,9 @@ fun GeoForensicScreen(
                     )
 
                     FilterChip(
-                        selected = mapEngineMode == "OSM",
-                        onClick = { mapEngineMode = "OSM" },
-                        label = { Text("🌐 OpenStreetMap Web", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        selected = mapEngineMode == "NATIVE",
+                        onClick = { mapEngineMode = "NATIVE" },
+                        label = { Text("🇨🇴 Silueta Vectorial", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = NavyDeep,
                             selectedContainerColor = BlueAccent,
@@ -306,7 +306,23 @@ fun GeoForensicScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            if (mapEngineMode == "NATIVE") {
+            if (mapEngineMode == "OSM") {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(390.dp)
+                ) {
+                    GoogleMapsColombiaView(
+                        cases = filteredCases,
+                        selectedCase = selectedCase,
+                        onSelectCase = { case ->
+                            onSelectCase(case)
+                            onOpenCaseDetail(case)
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+            } else {
                 NativeColombiaGeoMap(
                     cases = filteredCases,
                     selectedCase = selectedCase,
@@ -317,22 +333,6 @@ fun GeoForensicScreen(
                     onOpenCaseDetail = onOpenCaseDetail,
                     onToggleLitigation = onToggleLitigation
                 )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(380.dp)
-                ) {
-                    OpenStreetMapColombiaView(
-                        cases = filteredCases,
-                        selectedCase = selectedCase,
-                        onSelectCase = { case ->
-                            onSelectCase(case)
-                            onOpenCaseDetail(case)
-                        },
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
             }
         }
 
