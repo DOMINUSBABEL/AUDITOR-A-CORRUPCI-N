@@ -24,10 +24,12 @@ import com.example.ui.components.MinisterDetailDialog
 import com.example.ui.components.SafleBottomNav
 import com.example.ui.components.SafleTopBar
 import com.example.ui.screens.BehaviorsMatrixScreen
+import com.example.ui.screens.EconomicAnalysisScreen
 import com.example.ui.screens.EliteLitigationScreen
 import com.example.ui.screens.ExecutiveDashboardScreen
 import com.example.ui.screens.ForensicCasesScreen
 import com.example.ui.screens.GeoForensicScreen
+import com.example.ui.screens.LegalAccountabilityScreen
 import com.example.ui.screens.LitigationWorkbenchScreen
 import com.example.ui.screens.MethodologyScreen
 import com.example.ui.screens.MinisterialMonitorScreen
@@ -74,6 +76,8 @@ fun SafleMainApp(viewModel: SafleViewModel) {
                 subtitle = when (uiState.currentTab) {
                     SafleTab.DASHBOARD -> "Tablero Ejecutivo • $164,8 Billones"
                     SafleTab.GEO_MAP -> "Mapa Forense • Georreferenciación Nacional"
+                    SafleTab.ECONOMIC_ANALYSIS -> "Análisis Económico • Desglose Macroeconómico & Costos"
+                    SafleTab.LEGAL_ACCOUNTABILITY -> "Estrategia Jurídica & 6 Rutas de Accountability"
                     SafleTab.BEHAVIORS -> "Matriz de 9 Comportamientos Críticos"
                     SafleTab.FORENSIC_CASES -> "Explorador Forense de 59 Casos"
                     SafleTab.ELITE_LITIGATION -> "Equipo Élite • 23 Casos Judicializados"
@@ -126,6 +130,16 @@ fun SafleMainApp(viewModel: SafleViewModel) {
                         onSelectCase = { viewModel.setSelectedMapCase(it) },
                         onOpenCaseDetail = { viewModel.openCaseDetail(it) },
                         onToggleLitigation = { viewModel.toggleCaseSelectionForLitigation(it) }
+                    )
+                }
+
+                SafleTab.ECONOMIC_ANALYSIS -> {
+                    EconomicAnalysisScreen()
+                }
+
+                SafleTab.LEGAL_ACCOUNTABILITY -> {
+                    LegalAccountabilityScreen(
+                        onNavigateToWorkbench = { viewModel.setTab(SafleTab.WORKBENCH) }
                     )
                 }
 

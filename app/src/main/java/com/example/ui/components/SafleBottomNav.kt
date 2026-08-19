@@ -18,12 +18,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FolderShared
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
@@ -90,6 +92,22 @@ fun SafleBottomNav(
                 icon = Icons.Default.Explore,
                 isSelected = currentTab == SafleTab.GEO_MAP,
                 onClick = { onTabSelected(SafleTab.GEO_MAP) }
+            )
+
+            SafleTabItem(
+                title = "Economía",
+                badgeText = "Econ",
+                icon = Icons.Default.MonetizationOn,
+                isSelected = currentTab == SafleTab.ECONOMIC_ANALYSIS,
+                onClick = { onTabSelected(SafleTab.ECONOMIC_ANALYSIS) }
+            )
+
+            SafleTabItem(
+                title = "Rutas",
+                badgeText = "Accountability",
+                icon = Icons.Default.Balance,
+                isSelected = currentTab == SafleTab.LEGAL_ACCOUNTABILITY,
+                onClick = { onTabSelected(SafleTab.LEGAL_ACCOUNTABILITY) }
             )
 
             SafleTabItem(

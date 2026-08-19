@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -155,6 +156,52 @@ fun ExecutiveDashboardScreen(
                         onOpenCaseDetail = { onSelectCase(it) },
                         onToggleLitigation = { /* Handled in full view */ }
                     )
+                }
+            }
+        }
+
+        item {
+            // Analytical Modules Shortcuts (Economics & Accountability)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onNavigateTab(SafleTab.ECONOMIC_ANALYSIS) },
+                    colors = CardDefaults.cardColors(containerColor = NavyCard),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, GoldAccent.copy(alpha = 0.5f)),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.MonetizationOn, contentDescription = null, tint = GoldAccent, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Análisis Económico", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = GoldAccent)
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text("Detrimento macro, HHI y equivalencias sociales", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 14.sp)
+                    }
+                }
+
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onNavigateTab(SafleTab.LEGAL_ACCOUNTABILITY) },
+                    colors = CardDefaults.cardColors(containerColor = NavyCard),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, BlueAccent.copy(alpha = 0.5f)),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Gavel, contentDescription = null, tint = BlueAccent, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Rutas Jurídicas", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = BlueAccent)
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text("6 Rutas de Accountability y semáforo penal/fiscal", style = MaterialTheme.typography.labelSmall, color = TextSecondaryDark, lineHeight = 14.sp)
+                    }
                 }
             }
         }

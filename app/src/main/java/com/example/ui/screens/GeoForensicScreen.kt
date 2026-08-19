@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.SafleRepository
 import com.example.model.ForensicCase
 import com.example.ui.components.InteractiveColombiaMap
+import com.example.ui.components.OpenStreetMapColombiaView
 import com.example.ui.theme.BlueAccent
 import com.example.ui.theme.BlueLight
 import com.example.ui.theme.GoldAccent
@@ -253,17 +254,85 @@ fun GeoForensicScreen(
         }
 
         item {
-            // Interactive Map Component
-            InteractiveColombiaMap(
-                cases = filteredCases,
-                selectedCase = selectedCase,
-                selectedDepartment = selectedDepartment,
-                litigationSelectedIds = litigationSelectedIds,
-                onSelectCase = onSelectCase,
-                onSelectDepartment = onDepartmentChange,
-                onOpenCaseDetail = onOpenCaseDetail,
-                onToggleLitigation = onToggleLitigation
-            )
+            // Map Mode Selector (OSM Real vs Vector GIS)
+            var mapEngineMode by remember { mutableStateOf("OSM") } // "OSM" or "VECTOR"
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(NavyCard)
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    FilterChip(
+                        selected = mapEngineMode == "OSM",
+                        onClick = { mapEngineMode = "OSM" },
+                        label = { Text("OpenStreetMap Real", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = NavyDeep,
+                            selectedContainerColor = GoldAccent,
+                            labelColor = TextMutedDark,
+                            selectedLabelColor = NavyDeep
+                        ),
+                        modifier = Modifier.height(28.dp)
+                    )
+
+                    FilterChip(
+                        selected = mapEngineMode == "VECTOR",
+                        onClick = { mapEngineMode = "VECTOR" },
+                        label = { Text("Silueta Vectorial", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = NavyDeep,
+                            selectedContainerColor = BlueAccent,
+                            labelColor = TextMutedDark,
+                            selectedLabelColor = NavyDeep
+                        ),
+                        modifier = Modifier.height(28.dp)
+                    )
+                }
+
+                Text(
+                    text = "${filteredCases.size} Casos",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = GoldAccent
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            if (mapEngineMode == "OSM") {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(380.dp)
+                ) {
+                    OpenStreetMapColombiaView(
+                        cases = filteredCases,
+                        selectedCase = selectedCase,
+                        onSelectCase = { case ->
+                            onSelectCase(case)
+                            onOpenCaseDetail(case)
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+            } else {
+                InteractiveColombiaMap(
+                    cases = filteredCases,
+                    selectedCase = selectedCase,
+                    selectedDepartment = selectedDepartment,
+                    litigationSelectedIds = litigationSelectedIds,
+                    onSelectCase = onSelectCase,
+                    onSelectDepartment = onDepartmentChange,
+                    onOpenCaseDetail = onOpenCaseDetail,
+                    onToggleLitigation = onToggleLitigation
+                )
+            }
         }
 
         item {

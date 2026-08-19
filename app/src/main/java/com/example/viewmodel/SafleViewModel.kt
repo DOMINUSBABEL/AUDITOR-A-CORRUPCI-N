@@ -22,6 +22,8 @@ import kotlinx.coroutines.launch
 enum class SafleTab(val title: String, val badge: String? = null) {
     DASHBOARD("Tablero", "KPI"),
     GEO_MAP("Mapa Forense", "Geo"),
+    ECONOMIC_ANALYSIS("Análisis Económico", "Econ"),
+    LEGAL_ACCOUNTABILITY("Rutas Accountability", "Rutas"),
     BEHAVIORS("9 Patrones", "C1-C9"),
     FORENSIC_CASES("59 Casos", "Cap. II"),
     ELITE_LITIGATION("Litigio Élite", "23 Élite"),
