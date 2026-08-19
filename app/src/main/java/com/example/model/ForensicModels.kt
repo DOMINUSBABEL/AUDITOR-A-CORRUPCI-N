@@ -41,7 +41,11 @@ data class ForensicCase(
     val legalClassification: String,
     val controlStatus: String, // e.g. "Abierto en CGR", "Suspendido por Consejo de Estado", "Investigación PGN", "Denuncia Penal FGN"
     val isTop10: Boolean = false,
-    val top10Rank: Int? = null
+    val top10Rank: Int? = null,
+    val department: String = "Nacional",
+    val locationName: String = "Nivel Nacional",
+    val latitude: Double = 4.7110,
+    val longitude: Double = -74.0721
 )
 
 data class EliteCase(

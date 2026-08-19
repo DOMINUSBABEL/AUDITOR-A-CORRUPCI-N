@@ -33,6 +33,22 @@ class ExampleRobolectricTest {
 
     val foundCases = SafleRepository.searchCases("UNGRD")
     assertTrue(foundCases.isNotEmpty())
+
+    val guajiraCases = SafleRepository.searchCases(query = "", departmentFilter = "La Guajira")
+    assertTrue(guajiraCases.isNotEmpty())
+    assertTrue(guajiraCases.any { it.department == "La Guajira" })
+
+    val breakdown = SafleRepository.getDepartmentBreakdown()
+    assertTrue(breakdown.isNotEmpty())
+  }
+
+  @Test
+  fun `verify room persistence initialization`() = kotlinx.coroutines.test.runTest {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val roomRepo = com.example.data.local.RoomSafleRepository.getInstance(context)
+    roomRepo.synchronizeLocalData(simulateNetworkDelay = false)
+    val casesCount = com.example.data.local.SafleRoomDatabase.getDatabase(context).forensicDao().getCasesCount()
+    assertEquals(59, casesCount)
   }
 }
 

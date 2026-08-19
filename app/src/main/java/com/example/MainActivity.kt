@@ -27,6 +27,7 @@ import com.example.ui.screens.BehaviorsMatrixScreen
 import com.example.ui.screens.EliteLitigationScreen
 import com.example.ui.screens.ExecutiveDashboardScreen
 import com.example.ui.screens.ForensicCasesScreen
+import com.example.ui.screens.GeoForensicScreen
 import com.example.ui.screens.LitigationWorkbenchScreen
 import com.example.ui.screens.MethodologyScreen
 import com.example.ui.screens.MinisterialMonitorScreen
@@ -72,13 +73,16 @@ fun SafleMainApp(viewModel: SafleViewModel) {
                 title = "SAFLE-2026",
                 subtitle = when (uiState.currentTab) {
                     SafleTab.DASHBOARD -> "Tablero Ejecutivo • $164,8 Billones"
+                    SafleTab.GEO_MAP -> "Mapa Forense • Georreferenciación Nacional"
                     SafleTab.BEHAVIORS -> "Matriz de 9 Comportamientos Críticos"
                     SafleTab.FORENSIC_CASES -> "Explorador Forense de 59 Casos"
                     SafleTab.ELITE_LITIGATION -> "Equipo Élite • 23 Casos Judicializados"
                     SafleTab.MINISTERIAL -> "Monitor de 20 Carteras Ministeriales"
                     SafleTab.WORKBENCH -> "Constructor de Minutas & Litigio"
                     SafleTab.METHODOLOGY -> "1.256 Voluntarios & Metodología"
-                }
+                },
+                isSyncing = uiState.isSyncing,
+                onStatusClick = { viewModel.triggerDataSync() }
             )
         },
         bottomBar = {
@@ -99,8 +103,29 @@ fun SafleMainApp(viewModel: SafleViewModel) {
             when (uiState.currentTab) {
                 SafleTab.DASHBOARD -> {
                     ExecutiveDashboardScreen(
+                        syncLog = uiState.syncLog,
+                        isSyncing = uiState.isSyncing,
+                        onTriggerSync = { viewModel.triggerDataSync() },
                         onSelectCase = { viewModel.openCaseDetail(it) },
                         onNavigateTab = { viewModel.setTab(it) }
+                    )
+                }
+
+                SafleTab.GEO_MAP -> {
+                    GeoForensicScreen(
+                        searchQuery = uiState.searchQuery,
+                        selectedSector = uiState.selectedSectorFilter,
+                        selectedBehavior = uiState.selectedBehaviorFilter,
+                        selectedDepartment = uiState.selectedDepartmentFilter,
+                        selectedCase = uiState.selectedMapCase ?: uiState.selectedCaseForDetail,
+                        litigationSelectedIds = uiState.selectedCasesForLitigation,
+                        onSearchChange = { viewModel.setSearchQuery(it) },
+                        onSectorChange = { viewModel.setSectorFilter(it) },
+                        onBehaviorChange = { viewModel.setBehaviorFilter(it) },
+                        onDepartmentChange = { viewModel.setDepartmentFilter(it) },
+                        onSelectCase = { viewModel.setSelectedMapCase(it) },
+                        onOpenCaseDetail = { viewModel.openCaseDetail(it) },
+                        onToggleLitigation = { viewModel.toggleCaseSelectionForLitigation(it) }
                     )
                 }
 

@@ -9,7 +9,19 @@ import com.example.model.MinisterialReport
 object SafleRepository {
     val allBehaviors: List<Behavior> get() = SafleBehaviors.behaviorsList
 
-    val allCases: List<ForensicCase> get() = SafleCasesPart1.cases + SafleCasesPart2.cases + SafleCasesPart3.cases
+    val allCases: List<ForensicCase> by lazy {
+        val rawCases = SafleCasesPart1.cases + SafleCasesPart2.cases + SafleCasesPart3.cases
+        rawCases.map { case ->
+            val geoPair = SafleGeoData.caseGeolocations[case.number] ?: Pair("Nacional", "Nivel Nacional")
+            val deptGeo = SafleGeoData.getGeoForDepartment(geoPair.first)
+            case.copy(
+                department = deptGeo.name,
+                locationName = geoPair.second,
+                latitude = deptGeo.latitude,
+                longitude = deptGeo.longitude
+            )
+        }
+    }
 
     val eliteCases: List<EliteCase> get() = SafleEliteCases.cases
 
@@ -32,6 +44,14 @@ object SafleRepository {
         allCases.map { it.sector }.distinct().sorted()
     }
 
+    val uniqueDepartments: List<String> by lazy {
+        allCases.map { it.department }.distinct().sorted()
+    }
+
+    val uniqueEntities: List<String> by lazy {
+        allCases.map { it.entity }.distinct().sorted()
+    }
+
     fun getSectorDistribution(): Map<String, Double> {
         return allCases.groupBy { it.sector }
             .mapValues { (_, caseList) -> caseList.sumOf { it.amountNumericBillions } }
@@ -42,10 +62,16 @@ object SafleRepository {
             .mapValues { (_, caseList) -> caseList.sumOf { it.amountNumericBillions } }
     }
 
+    fun getDepartmentBreakdown(): Map<String, List<ForensicCase>> {
+        return allCases.groupBy { it.department }
+    }
+
     fun searchCases(
         query: String,
         sectorFilter: String? = null,
         behaviorFilter: String? = null,
+        departmentFilter: String? = null,
+        entityFilter: String? = null,
         minAmountBillions: Double? = null
     ): List<ForensicCase> {
         return allCases.filter { case ->
@@ -53,14 +79,18 @@ object SafleRepository {
                     case.title.contains(query, ignoreCase = true) ||
                     case.entity.contains(query, ignoreCase = true) ||
                     case.sector.contains(query, ignoreCase = true) ||
+                    case.department.contains(query, ignoreCase = true) ||
+                    case.locationName.contains(query, ignoreCase = true) ||
                     case.facts.contains(query, ignoreCase = true) ||
                     case.details.any { it.contains(query, ignoreCase = true) }
 
             val matchesSector = sectorFilter.isNullOrBlank() || sectorFilter == "Todos" || case.sector.equals(sectorFilter, ignoreCase = true)
             val matchesBehavior = behaviorFilter.isNullOrBlank() || behaviorFilter == "Todos" || case.behaviorCode.equals(behaviorFilter, ignoreCase = true)
+            val matchesDept = departmentFilter.isNullOrBlank() || departmentFilter == "Todos" || case.department.equals(departmentFilter, ignoreCase = true)
+            val matchesEntity = entityFilter.isNullOrBlank() || entityFilter == "Todos" || case.entity.contains(entityFilter, ignoreCase = true)
             val matchesAmount = minAmountBillions == null || case.amountNumericBillions >= minAmountBillions
 
-            matchesQuery && matchesSector && matchesBehavior && matchesAmount
+            matchesQuery && matchesSector && matchesBehavior && matchesDept && matchesEntity && matchesAmount
         }
     }
 
@@ -81,3 +111,4 @@ object SafleRepository {
         }
     }
 }
+

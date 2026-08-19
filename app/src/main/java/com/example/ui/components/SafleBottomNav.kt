@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FolderShared
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Info
@@ -81,6 +82,14 @@ fun SafleBottomNav(
                 icon = Icons.Default.Assessment,
                 isSelected = currentTab == SafleTab.DASHBOARD,
                 onClick = { onTabSelected(SafleTab.DASHBOARD) }
+            )
+
+            SafleTabItem(
+                title = "Mapa Forense",
+                badgeText = "Geo",
+                icon = Icons.Default.Explore,
+                isSelected = currentTab == SafleTab.GEO_MAP,
+                onClick = { onTabSelected(SafleTab.GEO_MAP) }
             )
 
             SafleTabItem(

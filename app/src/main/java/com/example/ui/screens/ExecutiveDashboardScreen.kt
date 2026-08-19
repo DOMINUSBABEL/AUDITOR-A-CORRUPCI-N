@@ -45,8 +45,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.SafleRepository
+import com.example.data.local.SyncLogEntity
 import com.example.model.ForensicCase
 import com.example.ui.components.BehaviorDistributionCard
+import com.example.ui.components.InteractiveColombiaMap
+import com.example.ui.components.RoomSyncStatusIndicator
 import com.example.ui.components.SectorDistributionBarChart
 import com.example.ui.theme.BlueAccent
 import com.example.ui.theme.BlueLight
@@ -66,6 +69,9 @@ import com.example.viewmodel.SafleTab
 
 @Composable
 fun ExecutiveDashboardScreen(
+    syncLog: SyncLogEntity?,
+    isSyncing: Boolean,
+    onTriggerSync: () -> Unit,
     onSelectCase: (ForensicCase) -> Unit,
     onNavigateTab: (SafleTab) -> Unit,
     modifier: Modifier = Modifier
@@ -79,7 +85,16 @@ fun ExecutiveDashboardScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
+            // Real-time Room Sync Status Indicator
+            RoomSyncStatusIndicator(
+                syncLog = syncLog,
+                isSyncing = isSyncing,
+                onTriggerSync = onTriggerSync
+            )
+        }
+
+        item {
             // Hero Detriment Card
             HeroDetrimentCard(
                 onExploreLitigation = { onNavigateTab(SafleTab.WORKBENCH) }
@@ -89,6 +104,59 @@ fun ExecutiveDashboardScreen(
         item {
             // 4-Card Quick Stat Grid
             KpiStatsGrid(onNavigateTab = onNavigateTab)
+        }
+
+        item {
+            // Interactive Map Section in Executive Dashboard
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = NavyCard),
+                border = androidx.compose.foundation.BorderStroke(1.dp, NavyBorder),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "DISTRIBUCIÓN GEORREFERENCIADA",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = GoldAccent
+                            )
+                            Text(
+                                text = "Mapa interactivo nacional de casos y cuantías",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = TextSecondaryDark
+                            )
+                        }
+
+                        Button(
+                            onClick = { onNavigateTab(SafleTab.GEO_MAP) },
+                            colors = ButtonDefaults.buttonColors(containerColor = NavySurface),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, GoldAccent),
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text("Ver Pantalla Completa", color = GoldAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    InteractiveColombiaMap(
+                        cases = SafleRepository.allCases,
+                        selectedCase = SafleRepository.top10Cases.firstOrNull(),
+                        selectedDepartment = null,
+                        litigationSelectedIds = emptySet(),
+                        onSelectCase = { onSelectCase(it) },
+                        onSelectDepartment = { onNavigateTab(SafleTab.GEO_MAP) },
+                        onOpenCaseDetail = { onSelectCase(it) },
+                        onToggleLitigation = { /* Handled in full view */ }
+                    )
+                }
+            }
         }
 
         item {

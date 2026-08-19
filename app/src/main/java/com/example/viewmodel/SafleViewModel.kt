@@ -1,8 +1,12 @@
 package com.example.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.data.SafleLegalMatrix
 import com.example.data.SafleRepository
+import com.example.data.local.RoomSafleRepository
+import com.example.data.local.SyncLogEntity
 import com.example.model.Behavior
 import com.example.model.EliteCase
 import com.example.model.ForensicCase
@@ -13,9 +17,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 enum class SafleTab(val title: String, val badge: String? = null) {
     DASHBOARD("Tablero", "KPI"),
+    GEO_MAP("Mapa Forense", "Geo"),
     BEHAVIORS("9 Patrones", "C1-C9"),
     FORENSIC_CASES("59 Casos", "Cap. II"),
     ELITE_LITIGATION("Litigio Élite", "23 Élite"),
@@ -29,10 +35,16 @@ data class SafleUiState(
     val searchQuery: String = "",
     val selectedSectorFilter: String = "Todos",
     val selectedBehaviorFilter: String = "Todos",
+    val selectedDepartmentFilter: String? = null,
     val selectedJurisdictionFilter: JurisdictionType? = null,
     val selectedCaseForDetail: ForensicCase? = null,
     val selectedEliteCaseForDetail: EliteCase? = null,
     val selectedMinisterReport: MinisterialReport? = null,
+    val selectedMapCase: ForensicCase? = null,
+    
+    // Room Real-Time Sync State
+    val syncLog: SyncLogEntity? = null,
+    val isSyncing: Boolean = false,
     
     // Litigation Builder State
     val selectedCasesForLitigation: Set<Int> = setOf(14, 26, 8), // Defaulting to top critical cases for ready demonstration
@@ -44,13 +56,36 @@ data class SafleUiState(
     val userNotice: String? = null
 )
 
-class SafleViewModel : ViewModel() {
+class SafleViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(SafleUiState())
     val uiState: StateFlow<SafleUiState> = _uiState.asStateFlow()
+
+    private val roomRepository: RoomSafleRepository by lazy {
+        RoomSafleRepository.getInstance(application)
+    }
 
     init {
         // Auto-generate initial sample minuta so workbench is immediately functional
         regenerateMinuta()
+
+        // Initialize and observe Room Database Sync State
+        viewModelScope.launch {
+            roomRepository.initializeDatabase()
+        }
+
+        viewModelScope.launch {
+            roomRepository.syncLogFlow.collect { log ->
+                _uiState.update { it.copy(syncLog = log) }
+            }
+        }
+    }
+
+    fun triggerDataSync() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSyncing = true, userNotice = "Sincronizando registros con Room SQLite...") }
+            roomRepository.synchronizeLocalData(simulateNetworkDelay = true)
+            _uiState.update { it.copy(isSyncing = false, userNotice = "Base de datos Room 100% sincronizada (Offline-First)") }
+        }
     }
 
     fun setTab(tab: SafleTab) {
@@ -67,6 +102,14 @@ class SafleViewModel : ViewModel() {
 
     fun setBehaviorFilter(behaviorCode: String) {
         _uiState.update { it.copy(selectedBehaviorFilter = behaviorCode) }
+    }
+
+    fun setDepartmentFilter(department: String?) {
+        _uiState.update { it.copy(selectedDepartmentFilter = department) }
+    }
+
+    fun setSelectedMapCase(case: ForensicCase?) {
+        _uiState.update { it.copy(selectedMapCase = case) }
     }
 
     fun setJurisdictionFilter(jurisdiction: JurisdictionType?) {
@@ -204,3 +247,4 @@ ${minuta.probationaryInventory}
         """.trimIndent()
     }
 }
+

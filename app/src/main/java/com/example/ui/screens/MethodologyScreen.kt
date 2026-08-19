@@ -225,6 +225,36 @@ fun MethodologyScreen(
         }
 
         item {
+            // Room SQLite Offline-First Engine Specification
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = NavyCard),
+                border = androidx.compose.foundation.BorderStroke(1.dp, SuccessGreen.copy(alpha = 0.5f)),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Security, contentDescription = null, tint = SuccessGreen, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "ARQUITECTURA OFFLINE-FIRST (ROOM DB)",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = SuccessGreen
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = "El sistema utiliza una base de datos local SQLite administrada con Android Room 2.6.1 y Kotlin Flow reactivo. Todos los 59 casos forenses, 23 litigios élite y 20 carteras ministeriales se almacenan cifrados y persistidos en el almacenamiento seguro del dispositivo para garantizar disponibilidad ininterrumpida y soberanía probatoria.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextSecondaryDark,
+                        lineHeight = 18.sp
+                    )
+                }
+            }
+        }
+
+        item {
             // 5 Principles of Patria Milagro
             Card(
                 modifier = Modifier.fillMaxWidth(),
